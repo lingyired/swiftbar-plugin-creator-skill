@@ -1,10 +1,10 @@
 # swiftbar-plugin-creator-skill
 
-> A Claude / Mavis / OpenCode / Cursor / Codex skill that turns a one-line idea into a **complete, runnable SwiftBar (or xbar) menu-bar plugin** — code, metadata, install instructions, all in one go.
+> A Claude / Mavis / OpenCode / Cursor / Codex skill that turns a one-line idea into a **complete, runnable SwiftBar (or xbar) menu-bar plugin** — code, metadata, and install instructions, all in one go.
 
 ## What is this?
 
-This repo packages [`swiftbar-plugin-creator`](./swiftbar-plugin-creator) as a **portable skill** that any AI coding agent can pick up. The skill knows the full SwiftBar / xbar plugin protocol — shebangs, `<xbar.*>` / `<swiftbar.*>` metadata, refresh-frequency filename conventions, SF Symbols, Streamable plugins, Variables, dark-mode handling, you name it — and applies it the moment you say "写一个 SwiftBar 插件" or "build me a menu bar plugin".
+This repo packages [`swiftbar-plugin-creator`](./swiftbar-plugin-creator) as a **portable skill** that any AI coding agent can pick up. The skill knows the full SwiftBar / xbar plugin protocol — shebangs, `<xbar.*>` / `<swiftbar.*>` metadata, refresh-frequency filename conventions, SF Symbols, Streamable plugins, Variables, dark-mode handling, you name it — and applies it the moment you say "write a SwiftBar plugin" or "build me a menu bar plugin".
 
 ## Quick start
 
@@ -12,17 +12,17 @@ This repo packages [`swiftbar-plugin-creator`](./swiftbar-plugin-creator) as a *
 
 Drop the `swiftbar-plugin-creator/` directory into your agent's skills folder:
 
-| Agent        | Skills directory                                  |
-|--------------|---------------------------------------------------|
-| Mavis        | `~/.mavis/skills/`                                |
-| Claude Code  | `~/.claude/skills/` (or project `.claude/skills/`)|
-| OpenCode     | `~/.opencode/skills/`                             |
-| Cursor       | `~/.cursor/skills/`                               |
-| Codex        | `~/.codex/skills/`                                |
+| Agent        | Skills directory                                   |
+|--------------|----------------------------------------------------|
+| Mavis        | `~/.mavis/skills/`                                 |
+| Claude Code  | `~/.claude/skills/` (or project `.claude/skills/`) |
+| OpenCode     | `~/.opencode/skills/`                              |
+| Cursor       | `~/.cursor/skills/`                                |
+| Codex        | `~/.codex/skills/`                                 |
 
 Then just ask the agent:
 
-> 写一个 SwiftBar 插件，显示当前电池电量 + 充电状态，亮色模式用 🔋 暗色模式用 ，每 30 秒刷新
+> Write a SwiftBar plugin that shows the current battery level and charging status, with a 🔋 icon in light mode and a  icon in dark mode, refreshing every 30 seconds.
 
 …and the agent will produce a complete `battery.30s.sh` with shebang, metadata, dark-mode handling, and install instructions, ready to drop into your SwiftBar Plugin Folder.
 
@@ -44,30 +44,31 @@ Everything inside `swiftbar-plugin-creator/` is also a self-contained reference 
 
 ## Why SwiftBar over xbar?
 
-| | SwiftBar | xbar |
-|---|---------|------|
-| Maintained | ✅ Active | ❌ Stopped |
-| xbar compatible | ✅ Yes | — |
-| SF Symbols | ✅ `sfimage=…` | ❌ |
-| Streamable plugins | ✅ `~~~` delimiter | ❌ |
-| Millisecond refresh | ✅ `.500ms.sh` | ❌ |
-| System shortcuts | ✅ `shortcut=CMD+OPT+T` | ❌ |
-| Cron scheduling | ✅ `<swiftbar.schedule>` | ❌ |
-| WebView menu items | ✅ `webview=true` | ❌ |
+|                       | SwiftBar             | xbar          |
+|-----------------------|----------------------|---------------|
+| Maintained            | Active               | Stopped       |
+| xbar compatible       | Yes                  | —             |
+| SF Symbols            | `sfimage=…`          | Not supported |
+| Streamable plugins    | `~~~` delimiter      | Not supported |
+| Millisecond refresh   | `.500ms.sh`          | Not supported |
+| System shortcuts      | `shortcut=CMD+OPT+T` | Not supported |
+| Cron scheduling       | `<swiftbar.schedule>`| Not supported |
+| WebView menu items    | `webview=true`       | Not supported |
 
-**Default in this skill: SwiftBar.** We always emit a runtime detection branch (`if [ -n "$SWIFTBAR" ]`) so the same plugin file runs unchanged on either host.
+**Default in this skill: SwiftBar.** Every generated plugin includes a runtime detection branch (`if [ -n "$SWIFTBAR" ]`) so the same file runs unchanged on either host.
 
 ## Repository layout
 
 ```
 swiftbar-plugin-creator-skill/
 ├── README.md                          ← you are here
-├── swiftbar-plugin-creator/           ← the actual skill package
-│   ├── SKILL.md                       ← agent-facing entry point
-│   ├── soul.md                        ← persona / role doc
-│   ├── knowledge-base/                ← 9 markdown reference files
-│   └── examples/                      ← runnable sample plugins
-└── LICENSE                            ← MIT
+├── LICENSE                            ← MIT
+├── .gitignore
+└── swiftbar-plugin-creator/           ← the actual skill package
+    ├── SKILL.md                       ← agent-facing entry point
+    ├── soul.md                        ← persona / role doc
+    ├── knowledge-base/                ← 9 markdown reference files
+    └── examples/                      ← runnable sample plugins
 ```
 
 ## Compatibility
