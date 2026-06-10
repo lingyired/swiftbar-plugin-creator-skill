@@ -1,0 +1,16 @@
+# macOS / SwiftBar
+.DS_Store
+
+# Editor / OS
+.idea/
+.vscode/
+*.swp
+*~
+
+# Python (the skill ships .py example plugins)
+__pycache__/
+*.pyc
+.venv/
+
+# Node (none today, future-proofing)
+node_modules/
